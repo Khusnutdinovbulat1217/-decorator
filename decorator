@@ -1,0 +1,14 @@
+#Декораторы#
+def add_nemders (x,y):
+    return x+y
+def debug_dekorator(func):
+    def wrpaper(*args, **kwargs):
+        print("Вызов функции:",func.__name__)
+        print("Аргументы:", args, kwargs)
+        result = func(*args, **kwargs)
+        print("Результат:", result)
+        return result
+    return wrpaper
+@debug_dekorator
+def add_nemders (x,y):
+    return x+y
